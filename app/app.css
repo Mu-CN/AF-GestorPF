@@ -1,0 +1,16 @@
+.container { max-width: 600px; margin: 0 auto; font-family: sans-serif; padding: 20px; }
+.card, .saldo-card { background: #f4f4f4; padding: 20px; border-radius: 8px; margin-bottom: 20px; }
+.saldo-card { background: #333; color: white; text-align: center; }
+.saldo-card.negativo { background: #d32f2f; }
+.valor { font-size: 2rem; font-weight: bold; }
+.input-group { margin-bottom: 10px; display: flex; flex-direction: column; }
+.row { display: flex; gap: 10px; }
+.row .input-group { flex: 1; }
+input, select { padding: 10px; margin-top: 5px; border: 1px solid #ccc; border-radius: 4px; }
+button { width: 100%; padding: 12px; background: #007bff; color: white; border: none; border-radius: 4px; cursor: pointer; }
+button:disabled { background: #ccc; }
+ul { list-style: none; padding: 0; }
+.item { display: flex; justify-content: space-between; align-items: center; padding: 15px; border-bottom: 1px solid #eee; border-left: 5px solid #d32f2f; background: white; margin-bottom: 5px; }
+.item.income { border-left-color: #2e7d32; }
+.valor-actions { display: flex; align-items: center; gap: 10px; }
+.valor-actions button { width: auto; background: transparent; color: #333; padding: 5px; }

@@ -1,0 +1,65 @@
+<div class="container">
+  <h1>💰 Controle Financeiro</h1>
+
+  <div class="saldo-card" [class.negativo]="balance() < 0">
+    <h2>Saldo Atual</h2>
+    <p class="valor">{{ balance() | currency:'BRL' }}</p>
+  </div>
+
+  <div class="card">
+    <h3>Nova Movimentação</h3>
+    <form [formGroup]="form" (ngSubmit)="salvar()">
+      
+      <div class="input-group">
+        <label>Descrição</label>
+        <input type="text" formControlName="description" placeholder="Ex: Mercado">
+      </div>
+
+      <div class="row">
+        <div class="input-group">
+          <label>Valor (R$)</label>
+          <input type="number" formControlName="amount">
+        </div>
+        
+        <div class="input-group">
+          <label>Tipo</label>
+          <select formControlName="type">
+            <option value="income">Entrada (+)</option>
+            <option value="expense">Saída (-)</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="input-group">
+        <label>Categoria</label>
+        <select formControlName="category">
+          @for (cat of categories; track cat) {
+            <option [value]="cat">{{ cat }}</option>
+          }
+        </select>
+      </div>
+
+      <button type="submit" [disabled]="form.invalid">Adicionar</button>
+    </form>
+  </div>
+
+  <div class="lista">
+    <h3>Histórico</h3>
+    <ul>
+      @for (item of transactions(); track item._id) {
+        <li class="item" [class.income]="item.type === 'income'">
+          <div class="info">
+            <strong>{{ item.description }}</strong>
+            <small>{{ item.category }} • {{ item.date | date:'dd/MM/yy' }}</small>
+          </div>
+          <div class="valor-actions">
+            <span>{{ item.type === 'income' ? '+' : '-' }} {{ item.amount | currency:'BRL' }}</span>
+            <button (click)="deletar(item._id)">🗑️</button>
+          </div>
+        </li>
+      } @empty {
+        <p class="empty">Nenhuma movimentação ainda.</p>
+      }
+    </ul>
+  </div>
+</div>
